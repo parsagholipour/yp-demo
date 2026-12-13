@@ -1,0 +1,269 @@
+/* Staging homepage */
+@font-face {
+  font-family: Anton;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/anton-400-normal-Byf51wtH.woff2") format("woff2");
+}
+
+.store-hero__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(34rem, 45vw, 45rem);
+}
+
+.store-hero__art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 96rem);
+  mask-image: linear-gradient(to right, transparent, black 22%);
+}
+
+.store-hero__art picture,
+.store-hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 24%;
+}
+
+.store-hero__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #020a15 5%, #020a15d6 25%, #020a1570 41%, transparent 56%),
+    linear-gradient(to top, #020a15, transparent 11%);
+}
+
+.store-hero__content {
+  padding-block: 3.5rem;
+}
+
+.store-hero__copy {
+  width: fit-content;
+  max-width: 100%;
+}
+
+#home-hero-title {
+  font: 400 clamp(3.375rem, 5.25vw, 4.75rem)/1.1 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  text-shadow: 0 3px 24px #0006;
+}
+
+#home-hero-title span {
+  display: block;
+  font-size: .635em;
+  margin-top: .18em;
+}
+
+#home-hero-title b {
+  color: #6cbaff;
+  font-weight: inherit;
+}
+
+.store-hero__description {
+  margin-top: 1.5rem;
+  color: #d2dcea;
+  font: 400 1.125rem/1.5 Roboto, sans-serif;
+  text-wrap: balance;
+}
+
+.store-hero__actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  align-items: center;
+}
+
+.store-hero__rating {
+  font-size: .875rem;
+  margin-top: 1.5rem;
+  color: #bfccdc;
+}
+
+.store-hero__benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #ffffff1f;
+  padding-block: 1.6rem;
+}
+
+.store-hero__benefits li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  color: #e2ebf7;
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.store-hero__benefits li + li {
+  border-left: 1px solid #ffffff24;
+}
+
+.store-hero__benefits svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #80c9ff;
+  flex-shrink: 0;
+}
+
+.collection-art {
+  container-type: inline-size;
+}
+
+.collection-art h3 {
+  font-size: min(7cqw, 1.4rem);
+}
+
+.collection-art > span[aria-hidden] {
+  background: linear-gradient(to top, #040508fa 6%, #040508cb 30%, transparent 65%);
+}
+
+@container (max-width: 290px) {
+  .collection-art > span:last-child {
+    padding: 1rem;
+  }
+  .collection-art > span[aria-hidden] {
+    background: linear-gradient(to top, #040508fa 6%, #040508cd 36%, transparent 73%);
+  }
+}
+
+.player-gallery {
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+
+.player-gallery__grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(2rem, 3.25vw, 3.5rem);
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .store-hero__actions a {
+    font-size: .75rem;
+    padding-left: 1.125rem;
+  }
+  .store-hero__actions a + a {
+    padding-right: 1.125rem;
+  }
+  .store-hero__description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .store-hero__stage {
+    display: block;
+    min-height: 0;
+  }
+  .store-hero__art {
+    position: relative;
+    height: 65vw;
+    mask-image: none;
+  }
+  .store-hero__art img {
+    object-position: right center;
+  }
+  .store-hero__art::after {
+    background: linear-gradient(to top, #020a15, transparent 13%);
+  }
+  .store-hero__content {
+    text-align: center;
+    padding-block: .75rem 2.5rem;
+  }
+  .store-hero__copy {
+    margin-inline: auto;
+  }
+  #home-hero-title {
+    font-size: min(10.6vw, 4.25rem);
+  }
+  .store-hero__description {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+  .store-hero__actions,
+  .store-hero__rating {
+    justify-content: center;
+  }
+  .store-hero__actions {
+    margin-top: 1.5rem;
+  }
+  .store-hero__rating {
+    margin-top: 1.125rem;
+  }
+  .store-hero__benefits li {
+    font-size: .85rem;
+    gap: .5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .player-gallery__grid,
+  .store-hero__benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+  .store-hero__benefits {
+    padding-block: 1.25rem;
+    row-gap: 1.25rem;
+  }
+  .store-hero__benefits li {
+    justify-content: flex-start;
+    font-size: clamp(.75rem, 3.24vw, .9rem);
+  }
+  .store-hero__benefits svg {
+    height: 1.25rem;
+    width: 1.25rem;
+  }
+  .store-hero__benefits li + li {
+    border: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .store-hero__art {
+    height: 96vw;
+    overflow: hidden;
+  }
+  .store-hero__art img {
+    object-position: center top;
+  }
+  .store-hero__art::after {
+    background: linear-gradient(to top, #020a15, transparent 14%);
+  }
+  .store-hero__content {
+    padding-block: .375rem 1.875rem;
+  }
+  .store-hero__description {
+    margin: .875rem auto 0;
+    max-width: 23rem;
+    line-height: 1.4;
+  }
+  .store-hero__actions {
+    flex-direction: column;
+    gap: .625rem;
+    margin-top: 1.25rem;
+  }
+  .store-hero__actions a {
+    width: min(100%, 23rem);
+    height: 3.25rem;
+    font-size: .8rem;
+  }
+  .store-hero__actions a > span {
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+  .store-hero__rating {
+    font-size: clamp(.72rem, 3.22vw, .875rem);
+    gap: .35rem;
+  }
+  .store-hero__rating svg {
+    width: 1.05em;
+    height: 1.05em;
+  }
+}
