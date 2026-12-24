@@ -1,0 +1,1 @@
+var e=()=>null,t=()=>!1;export{e as default,t as isPossiblePhoneNumber};
