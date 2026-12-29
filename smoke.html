@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Hero smoke preview | Your Playmat</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #040812;
+      color: #f4f7ff;
+      font: 500 14px/1.4 system-ui, sans-serif;
+      color-scheme: dark;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+    }
+    main { width: min(100%, 1920px); margin: auto }
+    .controls { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 22px 0 }
+    label { position: relative; padding: 9px 18px; border-radius: 24px; cursor: pointer; color: #aec0db }
+    label:hover { color: white; background: #101b30 }
+    label:has(:checked) { color: white; background: #2563eb }
+    label:has(:focus-visible) { outline: 2px solid #8edbff; outline-offset: 3px }
+    input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+    figure { margin: 0; display: grid; justify-items: center; gap: 16px; padding-bottom: 22px }
+    img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 162px) }
+    a { color: #8aceff; text-underline-offset: 4px }
+    a:hover { color: white }
+    main:has(#hero:checked) .background, main:has(#background:checked) .hero { display: none }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="controls" role="radiogroup" aria-label="Preview">
+      <label><input name="view" type="radio" id="hero" checked>Full hero</label>
+      <label><input name="view" type="radio" id="background">Background</label>
+    </div>
+    <figure class="hero">
+      <img src="img/home-hero/hero-preview.gif" width="1440" height="585" alt="Blue smoke curling upward behind the custom playmats headline and dragon playmat.">
+      <figcaption><a href="img/home-hero/hero-preview.gif" download>Download hero GIF</a></figcaption>
+    </figure>
+    <figure class="background">
+      <img src="img/home-hero/studio-smoke.gif" width="1920" height="815" alt="Wisps of blue smoke drifting from orange sparks across a dark studio.">
+      <figcaption><a href="img/home-hero/studio-smoke.gif" download>Download background GIF</a> &nbsp;·&nbsp; <a href="img/home-hero/studio-smoke.mp4" download>Download MP4</a></figcaption>
+    </figure>
+  </main>
+</body>
+</html>
